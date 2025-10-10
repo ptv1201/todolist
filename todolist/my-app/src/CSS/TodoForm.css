@@ -1,12 +1,11 @@
 
 
 .inputForm{
-  height: 100px;
   display: flex;
-  justify-content: space-evenly;
-  align-items: center;
-  flex-direction: column;
-  margin-top: 20px;
+  gap: 8px;
+  width: 100%;
+  justify-content: center;
+  margin-bottom: 15px;
 }
 
 
@@ -19,30 +18,37 @@
 
 
 .inputForm > input{
-  height: 5vh;
-  width: 80%;
-  max-width: 900px; /* Set the maximum width */
-  margin: 0 auto; /* Center the container */
-  box-shadow: 1px 1px 6px -2px #000;
-  background: #F3F8FF;
-  font-family: 'Poppins', sans-serif;
-  text-align: center;
-  border-radius:50px ;
-}
-.inputForm > input::placeholder{
-font-size: 18px;
-color:rgba(229, 229, 229, 0.907)
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #f8f8f8;
+  transition: border-color 0.3s;
 }
 
+.inputForm input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 4px #007bff33;
+}
 
 .inputForm > button {
-  font-family: 'Roboto', sans-serif;
-  padding:5px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   background: #FFB534;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
   cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
   font-weight: 500;
-  border-radius: 5px;
-  margin-top: 10px;
  
 }
+.inputForm button:hover {
+  background: #005dc1;
+  transform: scale(1.05);
+}
+
 

@@ -1,0 +1,77 @@
+.formContainer {
+  width: 100%;
+  max-width: 900px;
+  /* Set the maximum width */
+  margin: 0 auto;
+}
+
+.readingItems {
+  font-size: 20px;
+  font-weight: 500;
+  max-height: 500px;
+  overflow-y: auto
+}
+
+/* Item */
+.readingItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 1px 1px 4px -2px blue;
+  margin: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  font-family: "Poppins", sans-serif;
+  transition: all .3s ease-in-out;
+  
+}
+
+.readingItem a {
+  color: #007bff;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+
+}
+
+
+.readingItem button {
+  background: transparent;
+  color: red;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  margin: 0 5px;
+
+
+}
+
+.readingItem span {
+  min-width: 100px;
+  text-align: center;
+  background: #f0f0f0;
+  padding: 6px 10px;
+  /* giảm padding để bằng với nút edit */
+  border-radius: 8px;
+  font-size: 16px;
+  line-height: 1.4;
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition: background 0.3s;
+  margin-left: auto;
+  margin-right: 10px;
+  /* cách nút xóa một chút */
+}
+
+.readingItem span:hover {
+  background: #e0e0e0;
+}
+
+
+.readingItem button:hover {
+  color: #ff0000;
+
+}

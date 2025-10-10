@@ -21,9 +21,9 @@ const TodoForm: React.FC<PropsTypes> = ({ setTodos }) => {
             value={newTodoText}
             onChange={(e) => setNewTodoText(e.target.value)}
             autoFocus
-            placeholder="Add a new task"
+            placeholder="Thêm công việc"
         />
-        <button onClick={handleAddTodo}>Add</button>
+        <button onClick={handleAddTodo}>Thêm</button>
     </div>
     )
 };

@@ -26,12 +26,6 @@
 }
 
 
-.items:hover{
-  box-shadow: 1px 1px 6px -1px rgb(128, 255, 0);
-  cursor: pointer;
-}
-
-
 .editText {
   display: flex;
   align-items: center;
@@ -80,23 +74,5 @@ button {
 .items > button {
   color: red;
 }
-
-
-/* Scrollbar styles */
-.todos::-webkit-scrollbar {
-  width: 12px; /* Set the width of the scrollbar */
-}
-
-
-.todos::-webkit-scrollbar-thumb {
-  background-color: #888; /* Set the color of the thumb */
-  border-radius: 6px; /* Set the border radius of the thumb */
-}
-
-
-.todos::-webkit-scrollbar-track {
-  background-color: #eee; /* Set the color of the track */
-}
-
 
 
