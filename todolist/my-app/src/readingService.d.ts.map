@@ -1,0 +1,1 @@
+{"version":3,"file":"readingService.d.ts","sourceRoot":"","sources":["readingService.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,WAAW,MAAM,WAAW,CAAC;AAIzC,QAAA,MAAM,cAAc;kBACN,WAAW,EAAE;gBAKb,MAAM,QAAQ,MAAM,KAAG,WAAW;iBAajC,MAAM,KAAG,IAAI;qBAKT,MAAM,KAAG,WAAW;CAetC,CAAC;AAEF,eAAe,cAAc,CAAC"}

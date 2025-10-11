@@ -1,0 +1,57 @@
+/* ===== App Layout ===== */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: #f9f9ff;
+  color: #333;
+}
+
+.App {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  color: #3a3aff;
+  font-weight: 600;
+}
+
+/* ===== Tabs ===== */
+.tabsContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.tabs button {
+  padding: 8px 18px;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.tabs button:hover {
+  background: #e8e8ff;
+}
+
+.tabs button.active {
+  background: #3a3aff;
+  color: white;
+  border-color: #3a3aff;
+}

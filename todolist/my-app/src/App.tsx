@@ -1,43 +1,20 @@
-import { useState } from "react";
-import { FaPen, FaBookOpen, FaClipboardList } from "react-icons/fa";
-import TodoList from "./components/todoList";
-import ReadingList from "./components/readingList";
+import { FaPen, FaClipboardList } from "react-icons/fa";
+import Tabs from "./components/tab";
 import "./CSS/App.css";
 
 function App() {
-  const [activeTab, setActiveTab] = useState<"todo" | "reading">("todo");
-
   return (
     <div className="App">
-      {/* Header */}
-      <div className="header">
+      <header className="header">
         <div className="logoside">
           <FaPen />
-          <h1>Quản lý cá nhân</h1>
+          <h1>Productivity Hub</h1>
           <FaClipboardList />
         </div>
-      </div>
+      </header>
 
-      {/* Tabs */}
-      <div className="tabs">
-        <button
-          className={activeTab === "todo" ? "active" : ""}
-          onClick={() => setActiveTab("todo")}
-        >
-          <FaClipboardList /> To do List
-        </button>
-        <button
-          className={activeTab === "reading" ? "active" : ""}
-          onClick={() => setActiveTab("reading")}
-        >
-          <FaBookOpen /> Reading List
-        </button>
-      </div>
-
-      {/* Tab content */}
-      <div className="tabContent">
-        {activeTab === "todo" ? <TodoList /> : <ReadingList />}
-      </div>
+      {/* Tabs hiển thị hai list */}
+      <Tabs />
     </div>
   );
 }
