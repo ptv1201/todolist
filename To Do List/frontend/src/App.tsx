@@ -5,7 +5,7 @@ function App() {
   return (
     <div className="App">
       <header className="header">
-        <h1>Productivity Hub</h1>
+        <h1>Quản lý cá nhân</h1>
       </header>
       <Tabs />
     </div>

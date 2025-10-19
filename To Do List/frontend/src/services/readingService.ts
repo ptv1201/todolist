@@ -27,6 +27,12 @@ const ReadingService = {
     const res = await fetch(`${API_URL}/${id}`, { method: "DELETE" });
     if (!res.ok) throw new Error("Không thể xoá link đọc");
   },
+
+  async searchReading(search: string) {
+    const res = await fetch(`${API_URL}/search?name=${encodeURIComponent(search)}`);
+    if (!res.ok) throw new Error("Không thể tải danh sách đọc");
+    return res.json();
+  },
 };
 
 export default ReadingService;

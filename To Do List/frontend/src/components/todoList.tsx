@@ -43,6 +43,16 @@ function TodoList() {
     loadTodos();
   }
 
+  async function handlePushUp(id: number) {
+    await todoService.pushTodoUp(id);
+    loadTodos();
+  }
+
+  async function handlePushDown(id: number) {
+    await todoService.pushTodoDown(id);
+    loadTodos();
+  }
+
   return (
     <div className="todoContainer">
       <div className="todoForm">
@@ -83,6 +93,8 @@ function TodoList() {
                   >
                     Sửa
                   </button>
+                  <button onClick={() => handlePushUp(todo.id)}>↑</button>
+                  <button onClick={() => handlePushDown(todo.id)}>↓</button>
                   <button onClick={() => handleDelete(todo.id)}>Xóa</button>
                 </div>
               </>

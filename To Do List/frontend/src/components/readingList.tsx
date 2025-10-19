@@ -7,8 +7,14 @@ function ReadingList() {
   const [items, setItems] = useState<Reading[]>([]);
   const [name, setName] = useState("");
   const [link, setLink] = useState("");
+  const [search, setSearch] = useState("");
 
   async function loadReadings() {
+    if (search.trim()) {
+      const data = await ReadingService.searchReading(search);
+      setItems(data);
+      return;
+    }
     const data = await ReadingService.getReadings();
     setItems(data);
   }
@@ -35,6 +41,7 @@ function ReadingList() {
     loadReadings();
   }
 
+
   return (
     <div className="formContainer">
       <div className="readingForm">
@@ -51,6 +58,16 @@ function ReadingList() {
           placeholder="Đường dẫn PDF"
         />
         <button onClick={handleAdd}>Thêm</button>
+      </div>
+      
+      <div className="readingForm">
+        <input
+          type="text"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Tìm tài liệu"
+        />
+        <button onClick={loadReadings}>Tìm</button>
       </div>
 
       <div className="readingItems">

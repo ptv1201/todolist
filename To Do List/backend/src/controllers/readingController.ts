@@ -32,3 +32,9 @@ export async function deleteReading(req: Request, res: Response) {
   await pool.query("DELETE FROM readings WHERE id = ?", [id]);
   res.json();
 }
+
+export async function searchReading(req: Request, res: Response) {
+  const name = req.query.name;
+  const [rows] = await pool.query("SELECT * FROM readings WHERE name LIKE ? ORDER BY id DESC", [`%${name}%`]);
+  res.json(rows);
+}
