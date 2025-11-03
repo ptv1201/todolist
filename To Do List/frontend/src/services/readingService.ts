@@ -1,32 +1,45 @@
-import type Reading from "../types/reading";
+// src/services/readingService.ts
+import axios from "axios";
+
 const API_URL = "/api/readings";
 
-
 const ReadingService = {
-  async getReadings(): Promise<Reading[]> {
-    const res = await fetch(API_URL);
-    if (!res.ok) throw new Error("Không thể tải danh sách đọc");
-    return res.json();
+  async getReadings() {
+    const res = await axios.get(API_URL, { withCredentials: true });
+    return res.data;
   },
 
   async addReading(name: string, link: string) {
-    const res = await fetch(API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, link }),
-    });
-    if (!res.ok) throw new Error("Không thể thêm link mới");
+    const res = await axios.post(API_URL, { name, link }, { withCredentials: true });
+    return res.data;
   },
 
-  async toggleStatus(id: number) {
-    const res = await fetch(`${API_URL}/${id}/status`, { method: "PATCH" });
-    if (!res.ok) throw new Error("Không thể đổi trạng thái đọc");
-  },
+ async toggleStatus(id: number, status: string) {
+  const res = await axios.patch(`${API_URL}/${id}/status`, { status }, { withCredentials: true });
+  return res.data;
+},
 
   async deleteReading(id: number) {
-    const res = await fetch(`${API_URL}/${id}`, { method: "DELETE" });
-    if (!res.ok) throw new Error("Không thể xoá link đọc");
+    const res = await axios.delete(`${API_URL}/${id}`, { withCredentials: true });
+    return res.data;
   },
+
+  async searchReading(search: string) {
+    const res = await axios.get(
+      `${API_URL}/search?name=${encodeURIComponent(search)}`,
+      { withCredentials: true }
+    );
+    return res.data;
+  },
+
+  async updateNote(id: number, note: string) {
+  const res = await axios.patch(
+    `${API_URL}/${id}/note`,
+    { note },
+    { withCredentials: true }
+  );
+  return res.data;
+},
 };
 
 export default ReadingService;
